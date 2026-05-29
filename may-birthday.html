@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday May 🎉</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes rain { 0%{transform:translateY(-40px) rotate(10deg);opacity:0} 10%{opacity:1} 100%{transform:translateY(110vh) rotate(10deg);opacity:0} }
+  @keyframes pop { 0%{transform:scale(0);opacity:0} 60%{transform:scale(1.2);opacity:1} 100%{transform:scale(1);opacity:1} }
+  @keyframes scanline { 0%{transform:translateY(-100%)} 100%{transform:translateY(100vh)} }
+  @keyframes flicker { 0%,100%{opacity:1} 92%{opacity:1} 93%{opacity:0.85} 94%{opacity:1} 97%{opacity:0.9} 98%{opacity:1} }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100%;
+    background: #060612;
+    font-family: 'JetBrains Mono', monospace;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .scanline {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(transparent, rgba(56,189,248,0.04), transparent);
+    animation: scanline 6s linear infinite;
+    pointer-events: none;
+    z-index: 101;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem 3rem;
+    position: relative;
+    animation: flicker 8s infinite;
+  }
+
+  .confetti-piece {
+    position: fixed;
+    border-radius: 2px;
+    animation: rain linear infinite;
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  .terminal {
+    background: rgba(0,0,0,0.75);
+    border: 1px solid #38bdf830;
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    width: 100%;
+    max-width: 640px;
+    margin-bottom: 1.8rem;
+    animation: fadeIn 0.5s ease both;
+    box-shadow: 0 0 40px rgba(56,189,248,0.07), inset 0 0 40px rgba(0,0,0,0.4);
+  }
+
+  .title-bar {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid #ffffff0a;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #ffbd2e; } .dot.g { background: #28ca41; }
+  .title-bar span { font-size: 11px; color: #475569; margin-left: 8px; }
+
+  .line { font-size: 13px; line-height: 2.1; }
+  .prompt { color: #38bdf8; }
+  .cmd { color: #bae6fd; }
+  .out { color: #86efac; }
+  .warn { color: #fde68a; }
+  .info { color: #c4b5fd; }
+  .cursor {
+    display: inline-block; width: 8px; height: 14px;
+    background: #38bdf8;
+    animation: blink 1s step-end infinite;
+    vertical-align: -2px;
+  }
+
+  .center {
+    text-align: center;
+    animation: fadeIn 0.8s ease 4s both;
+    width: 100%;
+    max-width: 640px;
+    margin-bottom: 1.4rem;
+  }
+
+  .cake {
+    font-size: 62px;
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(56,189,248,0.3));
+  }
+
+  .hbd-text {
+    font-size: clamp(18px, 5vw, 24px);
+    font-weight: 700;
+    color: #38bdf8;
+    margin-top: 0.6rem;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 20px rgba(56,189,248,0.4);
+  }
+
+  .sub {
+    font-size: 11px;
+    color: #334155;
+    margin-top: 0.4rem;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 1.6rem;
+    animation: fadeIn 0.8s ease 5s both;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .badge {
+    background: rgba(56,189,248,0.08);
+    border: 1px solid #38bdf825;
+    color: #7dd3fc;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    transition: background 0.2s, transform 0.15s;
+    cursor: default;
+  }
+  .badge:hover { background: rgba(56,189,248,0.18); transform: scale(1.06); }
+
+  .btn-area {
+    text-align: center;
+    animation: fadeIn 0.8s ease 5.8s both;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  #reveal-btn {
+    background: linear-gradient(135deg, #0369a1, #0ea5e9);
+    border: none;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    padding: 13px 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(14,165,233,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.02em;
+  }
+  #reveal-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 32px rgba(14,165,233,0.5); }
+  #reveal-btn:active { transform: scale(0.97); }
+  #reveal-btn:disabled { opacity: 0.6; cursor: default; transform: none; box-shadow: none; }
+
+  #secret {
+    display: none;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid #38bdf825;
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-top: 1rem;
+    font-size: 13px;
+    line-height: 2.1;
+    color: #94a3b8;
+    text-align: left;
+    animation: pop 0.4s ease;
+    box-shadow: 0 0 30px rgba(56,189,248,0.05);
+  }
+  #secret .comment { color: #4ade80; display: block; margin-bottom: 8px; font-size: 12px; }
+  #secret code {
+    background: rgba(56,189,248,0.12);
+    color: #fde68a;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  #secret .highlight { color: #bae6fd; }
+  #secret .sign { margin-top: 16px; display: block; color: #475569; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="page">
+
+  <div class="terminal">
+    <div class="title-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span>bash — birthday_deploy.sh — recipient: May</span>
+    </div>
+    <div id="lines"></div>
+  </div>
+
+  <div class="center">
+    <div class="cake" id="cake" title="tap me 🎂">🎂</div>
+    <div class="hbd-text">HAPPY_BIRTHDAY, MAY 🎉</div>
+    <div class="sub">// response_time: not_required &nbsp;|&nbsp; pressure: null &nbsp;|&nbsp; effort: real</div>
+  </div>
+
+  <div class="badges">
+    <span class="badge">may.age++</span>
+    <span class="badge">reply: optional 😏</span>
+    <span class="badge">read_receipt: enough</span>
+    <span class="badge">busy: accepted (barely)</span>
+    <span class="badge">vibes: unmatched</span>
+    <span class="badge">remembered: yes, on purpose</span>
+  </div>
+
+  <div class="btn-area">
+    <button id="reveal-btn" onclick="reveal()">$ cat birthday_message.txt</button>
+    <div id="secret">
+      <span class="comment">// To: May &nbsp;|&nbsp; priority: high &nbsp;|&nbsp; reply: whenever (or never, it's fine)</span>
+      <span class="highlight">Hey May —</span><br><br>
+      Yeah I know. We go weeks without talking.<br>
+      You're always "busy".<br>
+      I'm always just… not texting. 🤷<br><br>
+      But I still remembered your birthday without a reminder.<br>
+      No calendar alert. No notification. Just <code>memory.get("May")</code> running quietly in the background. 😏<br><br>
+      So — happy birthday.<br>
+      Hope it's actually a good one and not just a <code>"I'm fine, thanks"</code> kind of day.<br><br>
+      You don't have to reply fast.<br>
+      Or at all.<br>
+      But it would be cool if you did. 😌<br><br>
+      <span class="sign">// — the guy who remembered &nbsp;🖥️</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const script = [
+  { delay:0,    type:'cmd',  text:'$ ping may --birthday --no-pressure' },
+  { delay:700,  type:'out',  text:'[✓] Packet sent. Response not required.' },
+  { delay:1350, type:'info', text:'[i] Last contact: a few weeks ago. Still remembered.' },
+  { delay:1950, type:'warn', text:'[!] She replied "busy" again. Noted. Ignored.' },
+  { delay:2600, type:'out',  text:'[✓] Wish compiled without drama. Clean build.' },
+  { delay:3250, type:'out',  text:'[✓] Deploying to May anyway... because why not. 🎉' },
+];
+
+const linesEl = document.getElementById('lines');
+script.forEach(({delay,type,text}) => {
+  setTimeout(() => {
+    const d = document.createElement('div');
+    d.className = 'line';
+    const map = {
+      cmd:`<span class="prompt">❯</span> <span class="cmd">${text.replace('$ ','')}</span>`,
+      out:`<span class="out">${text}</span>`,
+      warn:`<span class="warn">${text}</span>`,
+      info:`<span class="info">${text}</span>`
+    };
+    d.innerHTML = map[type];
+    linesEl.appendChild(d);
+  }, delay);
+});
+setTimeout(() => {
+  const d = document.createElement('div');
+  d.className = 'line';
+  d.innerHTML = `<span class="prompt">❯</span> <span class="cursor"></span>`;
+  linesEl.appendChild(d);
+}, 3900);
+
+const cakes = ['🎂','🎁','🎉','🥳','🎈','🎊','🍰'];
+let ci = 0;
+document.getElementById('cake').addEventListener('click', () => {
+  ci = (ci+1) % cakes.length;
+  document.getElementById('cake').textContent = cakes[ci];
+  confetti(16);
+});
+
+function confetti(n) {
+  const colors = ['#38bdf8','#818cf8','#4ade80','#fbbf24','#f472b6','#34d399','#fb923c'];
+  for(let i=0;i<n;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `left:${Math.random()*98}%;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*0.5}s;width:${6+Math.random()*8}px;height:${6+Math.random()*7}px;border-radius:${Math.random()>0.5?'50%':'3px'}`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 5500);
+  }
+}
+
+function reveal() {
+  document.getElementById('secret').style.display = 'block';
+  document.getElementById('reveal-btn').textContent = '✓ message.txt opened';
+  document.getElementById('reveal-btn').disabled = true;
+  confetti(26);
+  document.getElementById('secret').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+setTimeout(()=>confetti(12), 4100);
+</script>
+</body>
+</html>
